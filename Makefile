@@ -1,14 +1,23 @@
 GCC = gcc 
 SRC = ./src/
+INCLUDE = ./include/
 
 
 LIMPAR = rm -f
 OBJETOS = ./objs/
 EXECUTAVEL = ocorrencias_policiais
 
-all: $(SRC)main.c 
-	$(GCC) $(SRC)main.c -o $(EXECUTAVEL)
+all: $(SRC)main.c menus.o utils.o
+	$(GCC) $(SRC)main.c \
+	$(OBJETOS)menus.o \
+	$(OBJETOS)utils.o \
+	-o $(EXECUTAVEL)
 
+menus.o: $(SRC)menus.c $(INCLUDE)menus.h
+	$(GCC) -c $(SRC)menus.c -o $(OBJETOS)menus.o
+
+utils.o: $(SRC)utils.c $(INCLUDE)utils.h
+	$(GCC) -c $(SRC)utils.c -o $(OBJETOS)utils.o 
 
 remover:
 	$(LIMPAR) $(OBJETOS)*

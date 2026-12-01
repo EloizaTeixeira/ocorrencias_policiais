@@ -1,9 +1,205 @@
-#include <stdio.h>
+#include "../include/menus.h"
+#include "../include/utils.h"
 
 int main()
 {
-    printf("\n\nTestando o git e o makefile !!! bicho da goiaba\n\n");
+    // Opções
+    int opc_menu_principal, opc_menu_frotas, opc_gere_frotas,
+    opc_menu_ocorrencias, opc_gere_ocorrencias, opc_menu_atendimento,
+    opc_gere_atendimento, opc_menu_exportacao;
 
+    do {
+        opc_menu_principal = menu_principal();
+        limpar_tela();
+
+        switch(opc_menu_principal) {
+
+            case 1: do {
+                        opc_menu_frotas = menu_frotas();
+                        limpar_tela();
+
+                        switch(opc_menu_frotas) {
+
+                            case 1:
+                                    break;
+
+                            case 2: do {
+                                        opc_gere_frotas = menu_gerenciamento_frotas();
+                                        limpar_tela();
+
+                                        switch(opc_gere_frotas) {
+
+                                            case 1:
+
+                                                break;
+
+                                            case 2:
+
+                                                break;
+
+                                            case 3:
+
+                                                break;
+
+                                            case 4:
+
+                                                break;
+
+                                            case 5:
+
+                                                break;
+                                        }
+
+                                    } while (opc_gere_frotas != 0);
+                                    break;
+
+                            case 3: do {
+                                        opc_menu_exportacao = menu_exportacao_dados();
+                                        limpar_tela();
+
+                                        switch(opc_menu_exportacao) {
+
+                                            case 1:
+                                                break;
+
+                                            case 2:
+                                                break;
+
+                                            case 3:
+                                                break;
+                                        }
+
+                                    } while (opc_menu_exportacao != 0);
+                                    break;
+                        }
+
+                    } while (opc_menu_frotas != 0);
+                    break;
+
+
+
+            case 2: do {
+                        opc_menu_ocorrencias = menu_ocorrencias();
+                        limpar_tela();
+
+                        switch(opc_menu_ocorrencias) {
+
+                            case 1:
+
+                                break;
+
+                            case 2: do {
+                                        opc_gere_ocorrencias = menu_gerenciamento_ocorrencias();
+                                        limpar_tela();
+
+                                        switch(opc_gere_ocorrencias) {
+
+                                            case 1:
+
+                                                break;
+
+                                            case 2:
+
+                                                break;
+
+                                            case 3:
+
+                                                break;
+
+                                            case 4:
+
+                                                break;
+
+                                            case 5:
+
+                                                break;
+                                        }
+
+                                    } while (opc_gere_ocorrencias != 0);
+                                    break;
+
+                            case 3: do {
+                                        opc_menu_exportacao = menu_exportacao_dados();
+                                        limpar_tela();
+
+                                        switch(opc_menu_exportacao) {
+
+                                            case 1:
+                                                break;
+
+                                            case 2:
+                                                break;
+
+                                            case 3:
+                                                break;
+                                        }
+
+                                    } while (opc_menu_exportacao != 0);
+                                    break;
+                        }
+
+                    } while (opc_menu_ocorrencias != 0);
+                    break;
+
+            case 3: do {
+                        opc_menu_atendimento = menu_atendimento();
+                        limpar_tela();
+
+                        switch(opc_menu_atendimento) {
+
+                            case 1:
+                                break;
+
+                            case 2: do {
+                                        opc_gere_atendimento = menu_gerenciamento_atendimento();
+                                        limpar_tela();
+
+                                        switch(opc_gere_atendimento) {
+
+                                            case 1:
+                                                break;
+
+                                            case 2:
+                                                break;
+
+                                            case 3:
+                                                break;
+
+                                            case 4:
+                                                break;
+
+                                            case 5:
+                                                break;
+                                        }
+
+                                    } while (opc_gere_atendimento != 0);
+                                    break;
+
+                            case 3: do {
+                                        opc_menu_exportacao = menu_exportacao_dados();
+                                        limpar_tela();
+
+                                        switch(opc_menu_exportacao) {
+
+                                            case 1:
+                                                break;
+
+                                            case 2:
+                                                break;
+
+                                            case 3:
+                                                break;
+
+                                        }
+
+                                    } while (opc_menu_exportacao != 0);
+                                    break;
+                        }
+
+                    } while (opc_menu_atendimento != 0);
+                    break;
+        }
+    } while (opc_menu_principal != 0);
 
     return 0;
 }
