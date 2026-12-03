@@ -1,8 +1,26 @@
 #include "../include/menus.h"
 #include "../include/utils.h"
+#include "../include/tipos.h"
+
 
 int main()
 {
+
+    controle_lista_viaturas_t lista_viaturas;
+    controle_lista_ocorrencias_t lista_ocorrencias;
+
+
+
+
+
+
+
+
+
+
+
+
+
     // Opções
     int opc_menu_principal, opc_menu_frotas, opc_gere_frotas,
     opc_menu_ocorrencias, opc_gere_ocorrencias, opc_menu_atendimento,

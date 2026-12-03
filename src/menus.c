@@ -121,10 +121,10 @@ int menu_gerenciamento_atendimento()
     printf("--------------------------------\n");
     printf("1.Listar atendimentos por tipo\n");
     printf("2.Listar atendimentos por uma viatura\n");
-    printf("3.Listar atedimentos por período\n");
-    printf("4.Excluir uma solicitação\n");
+    printf("3.Listar atendimentos por período\n");
+    printf("4.Excluir uma ocorrência\n");
     printf("5.Estatísticas gerais\n");
-    printf("0.Retornar ao menu de ocorrências\n");
+    printf("0.Retornar ao menu de Atendimento\n");
     printf("::: >>> ");
     scanf("%i", &opcao);
     getchar(); 
