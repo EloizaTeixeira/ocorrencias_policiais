@@ -1,7 +1,45 @@
 #include "../include/utils.h"
 #include <stdlib.h>
+#include <stdio.h>
 
 void limpar_tela()
 {
     system("clear");
+}
+
+int validar_letras(char *str)
+{
+    for (int i = 0; *(str+i) != '\0'; i++) {
+        if (!(*(str+i) >= 'A' && *(str+i) <= 'Z' || 
+                *(str+i) >= 'a' && *(str+i) <= 'z')) {
+                printf("-> Insira somente letras.");
+                    return 0;
+                } 
+    }
+    return 1;
+}
+
+int validar_numeros(char *str)
+{
+    for (int i = 0; *(str+i) != '\0'; i++) {
+        if (!(*(str+i) >= '0' && *(str+i) <= '9')) {
+            printf("-> Insira somente números.");
+                    return 0;
+        } 
+    }
+    return 1;
+}
+
+void retirar_enter(char *str)
+{
+    *(str+strlen(str) - 1) = "\0";
+}
+
+void formatar_maiuscula(char *str)
+{
+    for (int i = 0; *(str+i) != '\0'; i++) {
+        if (*(str+i) >= 'a' && *(str+i) <= 'z') {
+            *(str+i) = *(str+i) - 32;
+        }
+    }
 }

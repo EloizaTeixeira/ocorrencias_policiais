@@ -9,7 +9,8 @@ int main()
     controle_lista_viaturas_t lista_viaturas;
     controle_lista_ocorrencias_t lista_ocorrencias;
 
-
+    // Inicializar listas
+    
 
 
 

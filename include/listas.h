@@ -4,7 +4,7 @@
 #include "tipos.h"
 
 void inicializar_lista_viaturas(controle_lista_viaturas_t *viaturas);
-void incializar_lista_ocorrencias(controle_lista_ocorrencias_t *ocorrencias);
+void inicializar_lista_ocorrencias(controle_lista_ocorrencias_t *ocorrencias);
 
 // Criar dado
 viatura_t criar_nova_viatura();

@@ -20,19 +20,19 @@ typedef struct {
     int dia;
     int mes;
     int ano;
-} struct_data;
+} struct_data_t;
 
 // Ocorrência
 typedef struct ocorrencia {
     int codigo_ocorrencia;
     string nome;
     string tipo;
-    struct_data data_ocorrencia;
+    struct_data_t data_ocorrencia;
     string status;
     int codigo_viatura_vinculada;
 } ocorrencia_t;
 
-// Nó ocorrência
+// Nó viatura
 typedef struct no_viatura {
     viatura_t viatura;
     struct no_viatura *prox;
@@ -53,7 +53,7 @@ typedef struct controle_lista_viaturas {
 // Controle lista ocorrências
 typedef struct controle_lista_ocorrencias {
     no_ocorrencia_t *primeiro;
-    no_viatura_t *ultimo;
+    no_ocorrencia_t *ultimo;
 } controle_lista_ocorrencias_t;
 
 
