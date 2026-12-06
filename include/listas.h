@@ -21,6 +21,9 @@ void inserir_no_lista_occorrencias(controle_lista_ocorrencias_t *controle, no_oc
 // Código da viatura
 int definindo_codigo_viatura(controle_lista_viaturas_t *controle);
 
+// Excluir da lista
+void excluir_no_viatura(controle_lista_viaturas_t *controle, no_viatura_t *no);
+
 
 
 #endif

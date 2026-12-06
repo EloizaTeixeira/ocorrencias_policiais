@@ -4,6 +4,8 @@
 #include "../include/listas.h"
 #include "../include/relatorios.h"
 #include "../include/arquivos.h"
+#include "../include/conf.h"
+#include "../include/consultas.h"
 
 
 
@@ -25,6 +27,9 @@ int main()
     opc_gere_atendimento, opc_menu_exportacao;
 
     string modelo;
+
+    no_viatura_t *viatura = NULL;
+    int codigo;
 
     do {
         opc_menu_principal = menu_principal();
@@ -72,11 +77,26 @@ int main()
 
                                                 break;
 
-                                            case 4:
+                                            case 4: printf("Código........: ");
+                                                    scanf("%i", &codigo);
+                                                    getchar();
+                                                    viatura = localizar_viatura_por_codigo(lista_viaturas.primeiro, codigo);
+                                                    if (viatura) {
+                                                        excluir_no_viatura(&lista_viaturas, viatura);
+                                                        mostrar_mensagem("Pressione ENTER para continuar");
+                                                    }
+
+                                                    limpar_tela();
 
                                                 break;
 
-                                            case 5:
+                                            case 5: printf("Código........: ");
+                                                    scanf("%i", &codigo);
+                                                    getchar();
+                                                    viatura = localizar_viatura_por_codigo(lista_viaturas.primeiro, codigo);
+                                                    limpar_tela();
+                                                    mostrar_dados_viatura(viatura->viatura, stdout);
+                                                    mostrar_mensagem("Pressione ENTER para continuar");
 
                                                 break;
                                         }
@@ -90,13 +110,13 @@ int main()
 
                                         switch(opc_menu_exportacao) {
 
-                                            case 1:
+                                            case 1: exportar_dados_viaturas_txt(lista_viaturas.primeiro);
                                                 break;
 
-                                            case 2:
+                                            case 2: exportar_dados_viaturas_csv(lista_viaturas.primeiro);
                                                 break;
 
-                                            case 3:
+                                            case 3: exportar_dados_viaturas_html(lista_viaturas.primeiro);
                                                 break;
                                         }
 

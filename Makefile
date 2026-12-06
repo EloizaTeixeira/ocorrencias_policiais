@@ -7,14 +7,15 @@ LIMPAR = rm -f
 OBJETOS = ./objs/
 EXECUTAVEL = ocorrencias_policiais
 
-all: $(SRC)main.c menus.o utils.o listas.o arquivos.o relatorios.o aux_viaturas.o
+all: $(SRC)main.c menus.o utils.o listas.o arquivos.o relatorios.o aux.o consultas.o
 	$(GCC) $(SRC)main.c \
 	$(OBJETOS)menus.o \
 	$(OBJETOS)utils.o \
 	$(OBJETOS)listas.o \
 	$(OBJETOS)arquivos.o \
 	$(OBJETOS)relatorios.o \
-	$(OBJETOS)aux_viaturas.o \
+	$(OBJETOS)aux.o \
+	$(OBJETOS)consultas.o \
 	-o $(EXECUTAVEL)
 
 menus.o: $(SRC)menus.c $(INCLUDE)menus.h
@@ -32,8 +33,11 @@ arquivos.o: $(SRC)arquivos.c $(INCLUDE)arquivos.h
 relatorios.o: $(SRC)relatorios.c $(INCLUDE)relatorios.h
 	$(GCC) -c $(SRC)relatorios.c -o $(OBJETOS)relatorios.o
 
-aux_viaturas.o: $(SRC)aux_viaturas.c $(INCLUDE)aux_viaturas.h
-	$(GCC) -c $(SRC)aux_viaturas.c -o $(OBJETOS)aux_viaturas.o
+aux.o: $(SRC)aux.c $(INCLUDE)aux.h
+	$(GCC) -c $(SRC)aux.c -o $(OBJETOS)aux.o
+
+consultas.o: $(SRC)consultas.c $(INCLUDE)consultas.h
+	$(GCC) -c $(SRC)consultas.c -o $(OBJETOS)consultas.o
 
 remover:
 	$(LIMPAR) $(OBJETOS)*

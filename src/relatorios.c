@@ -13,7 +13,7 @@ void mostrar_dados_viatura(viatura_t viatura, FILE *fp)
     fprintf(fp, "Fabricante....: %s\n", viatura.fabricante);
     fprintf(fp, "Modelo........: %s\n", viatura.modelo);
     fprintf(fp, "Ano...........: %i\n", viatura.ano_fabricacao);
-    fprintf(fp, "Preco.........: %f\n", viatura.preco_aquisicao);
+    fprintf(fp, "Preco.........: %.2f\n", viatura.preco_aquisicao);
     fprintf(fp, "Status........: %s\n\n", mostrar_status(viatura));
 
 }
@@ -43,3 +43,4 @@ void listar_viaturas_ativas(no_viatura_t *lista)
         }
     }
 }
+

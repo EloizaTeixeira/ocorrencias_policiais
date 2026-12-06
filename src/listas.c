@@ -37,7 +37,7 @@ viatura_t criar_nova_viatura(controle_lista_viaturas_t *controle)
     retirar_enter(viatura.fabricante);
     formatar_maiuscula(viatura.fabricante);
 
-    printf("Modelo.........: ");
+    printf("Modelo........: ");
     fgets(viatura.modelo, T_STR, stdin);
     retirar_enter(viatura.modelo);
     formatar_maiuscula(viatura.modelo);
@@ -109,5 +109,29 @@ void inserir_no_lista_occorrencias(controle_lista_ocorrencias_t *controle, no_oc
 
 
 
+
+}
+
+void excluir_no_viatura(controle_lista_viaturas_t *controle, no_viatura_t *no)
+{
+    no_viatura_t *anterior = NULL;
+
+    if (controle->primeiro == no) {
+        controle->primeiro = no->prox; //primeiro
+    }
+
+    else {
+        anterior = controle->primeiro;
+        while (anterior->prox != no) {
+            anterior = anterior->prox;
+        }
+        anterior->prox = no->prox;
+    }
+
+    if (controle->ultimo == no) {
+        controle->ultimo = anterior;
+    }
+
+    free(no);
 
 }

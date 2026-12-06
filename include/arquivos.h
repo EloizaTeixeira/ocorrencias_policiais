@@ -7,4 +7,8 @@ void salvar_dados_viaturas(no_viatura_t *viatura);
 
 void ler_dados_viaturas(controle_lista_viaturas_t *controle);
 
+void exportar_dados_viaturas_csv(no_viatura_t *lista);
+void exportar_dados_viaturas_txt(no_viatura_t *lista);
+void exportar_dados_viaturas_html(no_viatura_t *lista);
+
 #endif

@@ -1,5 +1,5 @@
-#ifndef AUX_VIATURAS
-#define AUX_VIATURAS
+#ifndef AUX_H
+#define AUX_H
 
 #include "listas.h"
 

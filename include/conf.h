@@ -8,4 +8,8 @@
 
 #define ARQ_VIATURAS        "./arquivos/viaturas.bin"
 
+#define VIATURAS_CSV "./relatorios/lista_viaturas.csv"
+#define VIATURAS_TXT "./relatorios/lista_viaturas.txt"
+#define VIATURAS_HTML "./relatorios/lista_viaturas.html"
+
 #endif
