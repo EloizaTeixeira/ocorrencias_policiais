@@ -1,6 +1,9 @@
 #include "../include/menus.h"
 #include "../include/utils.h"
 #include "../include/tipos.h"
+#include "../include/listas.h"
+
+#include "../include/aux_viaturas.h"
 
 
 int main()
@@ -10,17 +13,8 @@ int main()
     controle_lista_ocorrencias_t lista_ocorrencias;
 
     // Inicializar listas
-    
-
-
-
-
-
-
-
-
-
-
+    inicializar_lista_viaturas(&lista_viaturas);
+    inicializar_lista_ocorrencias(&lista_ocorrencias);
 
     // Opções
     int opc_menu_principal, opc_menu_frotas, opc_gere_frotas,
@@ -39,7 +33,10 @@ int main()
 
                         switch(opc_menu_frotas) {
 
-                            case 1:
+                            case 1: 
+
+
+
                                     break;
 
                             case 2: do {

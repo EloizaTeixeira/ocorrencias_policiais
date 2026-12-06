@@ -7,10 +7,11 @@ LIMPAR = rm -f
 OBJETOS = ./objs/
 EXECUTAVEL = ocorrencias_policiais
 
-all: $(SRC)main.c menus.o utils.o
+all: $(SRC)main.c menus.o utils.o listas.o 
 	$(GCC) $(SRC)main.c \
 	$(OBJETOS)menus.o \
 	$(OBJETOS)utils.o \
+	$(OBJETOS)listas.o \
 	-o $(EXECUTAVEL)
 
 menus.o: $(SRC)menus.c $(INCLUDE)menus.h
@@ -19,5 +20,8 @@ menus.o: $(SRC)menus.c $(INCLUDE)menus.h
 utils.o: $(SRC)utils.c $(INCLUDE)utils.h
 	$(GCC) -c $(SRC)utils.c -o $(OBJETOS)utils.o 
 
+listas.o: $(SRC)listas.c $(INCLUDE)listas.h
+	$(GCC) -c $(SRC)listas.c -o $(OBJETOS)listas.o
+	
 remover:
 	$(LIMPAR) $(OBJETOS)*

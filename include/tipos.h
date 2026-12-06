@@ -1,7 +1,13 @@
 #ifndef TIPOS_H
 #define TIPOS_H
 
+#include <stdbool.h>
+
 #define T_STR   100
+
+#define ON      1;
+#define OFF     0;
+
 typedef char string[T_STR];
 
 // Viatura
@@ -12,7 +18,7 @@ typedef struct viatura {
     string modelo;
     int ano_fabricacao;
     float preco_aquisicao;
-    string situacao;
+    bool situacao;
 } viatura_t;
 
 // Data de uma ocorrência
@@ -28,7 +34,7 @@ typedef struct ocorrencia {
     string nome;
     string tipo;
     struct_data_t data_ocorrencia;
-    string status;
+    bool status;
     int codigo_viatura_vinculada;
 } ocorrencia_t;
 

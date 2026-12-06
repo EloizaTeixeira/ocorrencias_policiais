@@ -1,6 +1,7 @@
 #include "../include/utils.h"
 #include <stdlib.h>
 #include <stdio.h>
+#include <string.h>
 
 void limpar_tela()
 {
@@ -32,7 +33,7 @@ int validar_numeros(char *str)
 
 void retirar_enter(char *str)
 {
-    *(str+strlen(str) - 1) = "\0";
+    *(str+strlen(str) - 1) = '\0';
 }
 
 void formatar_maiuscula(char *str)
