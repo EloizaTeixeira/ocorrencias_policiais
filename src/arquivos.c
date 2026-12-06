@@ -46,6 +46,47 @@ void ler_dados_viaturas(controle_lista_viaturas_t *controle)
     fclose(fp);
 }
 
+void salvar_dados_ocorrencias(no_ocorrencia_t *ocorrencia)
+{
+    FILE *fp = NULL;
+
+    fp = fopen(ARQ_OCORRENCIAS, "wb");
+
+    if (!fp) return;
+
+    while (ocorrencia) {
+        fwrite(&ocorrencia->ocorrencia, sizeof(ocorrencia_t), 1, fp);
+        ocorrencia = ocorrencia->prox;
+    }
+
+    fclose(fp);
+}
+
+void ler_dados_ocorrencias(controle_lista_ocorrencias_t *controle)
+{
+    FILE *fp = NULL;
+
+    fp = fopen(ARQ_OCORRENCIAS, "rb");
+
+    if (!fp) return;
+
+    ocorrencia_t nova_ocorrencia;
+    no_ocorrencia_t *novo_no_ocorrencia = NULL;
+
+    // Percorrer o arquivo binário
+    while (!feof(fp)) {        
+        fread(&nova_ocorrencia, sizeof(ocorrencia_t), 1, fp);
+        if (!feof(fp)) {
+            novo_no_ocorrencia = criar_novo_no_ocorrencia(nova_ocorrencia);
+            inserir_no_lista_ocorrencias(controle, novo_no_ocorrencia);
+        }
+
+    }
+
+    fclose(fp);
+
+}
+
 void exportar_dados_viaturas_csv(no_viatura_t *lista)
 {
     FILE *fp = NULL;

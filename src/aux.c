@@ -20,3 +20,19 @@ int definindo_codigo_viatura(controle_lista_viaturas_t *controle)
 
     return maior +1;
 }
+
+int definindo_codigo_ocorrencia(controle_lista_ocorrencias_t *controle)
+{
+    int maior = 0;
+
+    no_ocorrencia_t *atual = controle->primeiro;
+
+    while (atual != NULL) {
+        if (atual->ocorrencia.codigo_ocorrencia > maior) {
+            maior = atual->ocorrencia.codigo_ocorrencia;
+        }
+        atual = atual->prox;
+    }
+
+    return maior +1;
+}

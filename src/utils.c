@@ -60,3 +60,10 @@ void mostrar_mensagem(char *mensagem)
     getchar();
 }
 
+char *mostrar_status_ocorrencia(ocorrencia_t ocorrencia)
+{
+    if (ocorrencia.status == true)
+        return STATUS_ATENDIDA;
+
+    return STATUS_PENDENTE;
+}

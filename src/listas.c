@@ -57,14 +57,42 @@ viatura_t criar_nova_viatura(controle_lista_viaturas_t *controle)
 
 }
 
-ocorrencia_t criar_nova_ocorrencia()
+ocorrencia_t criar_nova_ocorrencia(controle_lista_ocorrencias_t *controle)
 {
+    ocorrencia_t ocorrencia;
 
+    ocorrencia.codigo_ocorrencia = definindo_codigo_ocorrencia(controle);
+    printf("Código........: %i\n", ocorrencia.codigo_ocorrencia);
 
+    printf("Nome..........: ");
+    fgets(ocorrencia.nome, T_STR, stdin);
+    retirar_enter(ocorrencia.nome);
+    formatar_maiuscula(ocorrencia.nome);
 
+    printf("Tipo..........: ");
+    fgets(ocorrencia.tipo, T_STR, stdin);
+    retirar_enter(ocorrencia.tipo);
+    formatar_maiuscula(ocorrencia.tipo);
 
+    do {
+        printf("Dia...........: ");
+        scanf("%i", &ocorrencia.data_ocorrencia.dia);
+    } while (ocorrencia.data_ocorrencia.dia >= 1 || ocorrencia.data_ocorrencia.dia <= 31);
 
+    do {
+        printf("Mês...........: ");
+        scanf("%i", &ocorrencia.data_ocorrencia.mes);
+    } while (ocorrencia.data_ocorrencia.mes >= 1 || ocorrencia.data_ocorrencia.mes <= 12);
+    
+    do {
+        printf("Ano...........: ");
+        scanf("%i", &ocorrencia.data_ocorrencia.ano);
+    } while (ocorrencia.data_ocorrencia.ano >= 1990 || ocorrencia.data_ocorrencia.ano <= 2026);
 
+    ocorrencia.status = false;
+    ocorrencia.codigo_viatura_vinculada = 0;
+
+    return ocorrencia;
 }
 
 // Criar nó
@@ -82,12 +110,14 @@ no_viatura_t *criar_novo_no_viatura(viatura_t viatura)
 
 no_ocorrencia_t *criar_novo_no_ocorrencia(ocorrencia_t ocorrencia)
 {
+    no_ocorrencia_t *novo_no = NULL;
 
+    novo_no = malloc(sizeof(no_ocorrencia_t));
 
+    novo_no->ocorrencia = ocorrencia;
+    novo_no->prox       = NULL;
 
-
-
-
+    return novo_no;
 
 }
 
@@ -103,13 +133,15 @@ void inserir_no_lista_viaturas(controle_lista_viaturas_t *controle, no_viatura_t
     }
 }
 
-void inserir_no_lista_occorrencias(controle_lista_ocorrencias_t *controle, no_ocorrencia_t *no_ocorrencia)
+void inserir_no_lista_ocorrencias(controle_lista_ocorrencias_t *controle, no_ocorrencia_t *no_ocorrencia)
 {
-
-
-
-
-
+    if (!controle->primeiro && !controle->ultimo) {
+        controle->primeiro = controle->ultimo = no_ocorrencia;
+    }
+    else {
+        controle->ultimo->prox = no_ocorrencia;
+        controle->ultimo = no_ocorrencia;
+    }
 }
 
 void excluir_no_viatura(controle_lista_viaturas_t *controle, no_viatura_t *no)

@@ -20,6 +20,7 @@ int main()
     inicializar_lista_ocorrencias(&lista_ocorrencias);
 
     ler_dados_viaturas(&lista_viaturas);
+    ler_dados_ocorrencias(&lista_ocorrencias);
 
     // Opções
     int opc_menu_principal, opc_menu_frotas, opc_gere_frotas,
@@ -127,15 +128,13 @@ int main()
                     } while (opc_menu_frotas != 0);
                     break;
 
-
-
             case 2: do {
                         opc_menu_ocorrencias = menu_ocorrencias();
                         limpar_tela();
 
                         switch(opc_menu_ocorrencias) {
 
-                            case 1:
+                            case 1: inserir_no_lista_ocorrencias(&lista_ocorrencias, criar_novo_no_ocorrencia(criar_nova_ocorrencia(&lista_ocorrencias)));
 
                                 break;
 
@@ -145,7 +144,10 @@ int main()
 
                                         switch(opc_gere_ocorrencias) {
 
-                                            case 1:
+                                            case 1: limpar_tela();
+                                                    listar_ocorrencias(lista_ocorrencias.primeiro);
+                                                    mostrar_mensagem("Pressione ENTER para continuar");
+                                                    limpar_tela();
 
                                                 break;
 
@@ -253,6 +255,7 @@ int main()
     } while (opc_menu_principal != 0);
 
     salvar_dados_viaturas(lista_viaturas.primeiro);
+    salvar_dados_ocorrencias(lista_ocorrencias.primeiro);
 
 
     return 0;

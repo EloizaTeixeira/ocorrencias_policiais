@@ -17,11 +17,31 @@ void mostrar_dados_viatura(viatura_t viatura, FILE *fp)
     fprintf(fp, "Status........: %s\n\n", mostrar_status(viatura));
 
 }
+void mostrar_dados_ocorrencia(ocorrencia_t ocorrencia, FILE *fp)
+{
+    fprintf(fp, "Código........: %i\n", ocorrencia.codigo_ocorrencia);
+    fprintf(fp, "Nome..........: %s\n", ocorrencia.nome);
+    fprintf(fp, "Tipo..........: %s\n", ocorrencia.tipo);
+    fprintf(fp, "Data..........: %02i/%02i/%i\n", ocorrencia.data_ocorrencia.dia,
+                                                  ocorrencia.data_ocorrencia.mes,
+                                                  ocorrencia.data_ocorrencia.ano);
+    fprintf(fp, "Status........: %s\n", mostrar_status_ocorrencia(ocorrencia));
+    fprintf(fp, "Viatura.......: %i\n\n", ocorrencia.codigo_viatura_vinculada);
+
+}
 
 void listar_viaturas(no_viatura_t *lista)
 {
     while (lista) {
         mostrar_dados_viatura(lista->viatura, stdout);
+        lista = lista->prox;
+    }
+}
+
+void listar_ocorrencias(no_ocorrencia_t *lista)
+{
+    while (lista) {
+        mostrar_dados_ocorrencia(lista->ocorrencia, stdout);
         lista = lista->prox;
     }
 }
