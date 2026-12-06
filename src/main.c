@@ -93,7 +93,7 @@ int main()
                                                         mostrar_mensagem("Viatura excluída. Pressione ENTER para continuar");
                                                     }
                                                     else {
-                                                        mostrar_mensagem("Viatura com ocorrências pendentes. Pressione ENTER para continuar");
+                                                        mostrar_mensagem("Viatura com ocorrências vinculadas. Pressione ENTER para continuar");
                                                     }
                                                     limpar_tela();
                                                 break;
@@ -104,8 +104,14 @@ int main()
                                                     getchar();
                                                     viatura = localizar_viatura_por_codigo(lista_viaturas.primeiro, codigo);
                                                     limpar_tela();
-                                                    mostrar_dados_viatura(viatura->viatura, stdout);
-                                                    mostrar_mensagem("Pressione ENTER para continuar");
+                                                    if (!viatura) {
+                                                        mostrar_mensagem("Viatura não encontrada. Pressione ENTER para continuar");
+                                                    }
+                                                    else {
+                                                        mostrar_dados_viatura(viatura->viatura, stdout);
+                                                        mostrar_mensagem("Pressione ENTER para continuar");
+                                                    }
+                                                    limpar_tela();
                                                 break;
                                         }
 
@@ -164,13 +170,13 @@ int main()
 
                                             case 2: limpar_tela();
                                                     listar_ocorrencias_atendidas(lista_ocorrencias.primeiro);
-                                                    mostrar_mensagem("Pressioane ENTER para continuar");
+                                                    mostrar_mensagem("Pressione ENTER para continuar");
                                                     limpar_tela();
                                                 break;
 
                                             case 3: limpar_tela();
                                                     listar_ocorrencias_pendentes(lista_ocorrencias.primeiro);
-                                                    mostrar_mensagem("Pressioane ENTER para continuar");
+                                                    mostrar_mensagem("Pressione ENTER para continuar");
                                                     limpar_tela();
                                                 break;
 
@@ -181,7 +187,7 @@ int main()
                                                     formatar_maiuscula(tipo_busca);
                                                     limpar_tela();
                                                     listar_ocorrencias_por_tipo(lista_ocorrencias.primeiro, tipo_busca);
-                                                    mostrar_mensagem("Pressioane ENTER para continuar");
+                                                    mostrar_mensagem("Pressione ENTER para continuar");
                                                     limpar_tela();
                                                 break;
 
@@ -191,8 +197,14 @@ int main()
                                                     getchar();
                                                     ocorrencia = localizar_ocorrencia_por_codigo_recursiva(lista_ocorrencias.primeiro, codigo);
                                                     limpar_tela();
-                                                    mostrar_dados_viatura(viatura->viatura, stdout);
-                                                    mostrar_mensagem("Pressione ENTER para continuar");
+                                                    if (!ocorrencia) {
+                                                        mostrar_mensagem("Ocorrência não encontrada. Pressione ENTER para continuar");
+                                                    }
+                                                    else {
+                                                        mostrar_dados_ocorrencia(ocorrencia->ocorrencia, stdout);
+                                                        mostrar_mensagem("Pressione ENTER para continuar");
+                                                    }
+                                                    limpar_tela();
                                                 break;
                                         }
 

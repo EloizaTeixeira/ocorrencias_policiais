@@ -25,7 +25,7 @@ struct_data_t criar_nova_data()
     struct_data_t data;
 
     do {
-        printf("Código........: ");
+        printf("Ano...........: ");
         scanf("%i", &data.ano);
     } while (data.ano < 2000 || data.ano > 2028);
 
@@ -66,7 +66,7 @@ viatura_t criar_nova_viatura(controle_lista_viaturas_t *controle)
     retirar_enter(viatura.fabricante);
     formatar_maiuscula(viatura.fabricante);
 
-    printf("Fabricante....: ");
+    printf("Modelo........: ");
     fgets(viatura.modelo, T_STR, stdin);
     retirar_enter(viatura.modelo);
     formatar_maiuscula(viatura.modelo);
@@ -105,6 +105,7 @@ ocorrencia_t criar_nova_ocorrencia(controle_lista_ocorrencias_t *controle)
     } while (strcmp(ocorrencia.tipo, "FURTO") != 0 &&
              strcmp(ocorrencia.tipo, "ROUBO") != 0 &&
              strcmp(ocorrencia.tipo, "TRAFICO") != 0 &&
+             strcmp(ocorrencia.tipo, "VIOLENCIA") != 0 &&
              strcmp(ocorrencia.tipo, "LATROCINIO") != 0 &&
              strcmp(ocorrencia.tipo, "DESAPARECIMENTO") != 0 &&
              strcmp(ocorrencia.tipo, "ACIDENTE DE TRANSITO") != 0 &&
@@ -196,6 +197,7 @@ bool excluir_no_viatura(controle_lista_viaturas_t *controle, no_viatura_t *no, n
     }
 
     free(no);
+    return true;
 
 }
 
@@ -215,7 +217,7 @@ void excluir_no_ocorrencia(controle_lista_ocorrencias_t *controle, no_ocorrencia
     }
 
     if (controle->ultimo == no) {
-        controle->ultimo == anterior;
+        controle->ultimo = anterior;
     }
 
     free(no);
