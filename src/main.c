@@ -24,6 +24,8 @@ int main()
     opc_menu_ocorrencias, opc_gere_ocorrencias, opc_menu_atendimento,
     opc_gere_atendimento, opc_menu_exportacao;
 
+    string modelo;
+
     do {
         opc_menu_principal = menu_principal();
         limpar_tela();
@@ -51,11 +53,22 @@ int main()
 
                                                 break;
 
-                                            case 2:
+                                            case 2: limpar_tela();
+                                                    printf("Modelo........: ");
+                                                    fgets(modelo, T_STR, stdin);
+                                                    retirar_enter(modelo);
+                                                    formatar_maiuscula(modelo);
+                                                    limpar_tela();
+                                                    listar_viaturas_por_modelo(lista_viaturas.primeiro, modelo);
+                                                    mostrar_mensagem("Pressione ENTER para continuar");
+                                                    limpar_tela();
 
                                                 break;
 
-                                            case 3:
+                                            case 3: limpar_tela();
+                                                    listar_viaturas_ativas(lista_viaturas.primeiro);
+                                                    mostrar_mensagem("Pressione ENTER para continuar");
+                                                    limpar_tela();
 
                                                 break;
 

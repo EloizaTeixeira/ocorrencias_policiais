@@ -54,3 +54,9 @@ char *mostrar_status(viatura_t viatura)
     return STATUS_DESATIVADA;
 }
 
+void mostrar_mensagem(char *mensagem)
+{
+    printf("\n*** %s ***\n", mensagem);
+    getchar();
+}
+

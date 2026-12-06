@@ -37,6 +37,11 @@ viatura_t criar_nova_viatura(controle_lista_viaturas_t *controle)
     retirar_enter(viatura.fabricante);
     formatar_maiuscula(viatura.fabricante);
 
+    printf("Modelo.........: ");
+    fgets(viatura.modelo, T_STR, stdin);
+    retirar_enter(viatura.modelo);
+    formatar_maiuscula(viatura.modelo);
+
     printf("Ano...........: ");
     scanf("%i", &viatura.ano_fabricacao);
     getchar();

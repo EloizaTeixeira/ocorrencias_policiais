@@ -12,6 +12,7 @@ int validar_numeros(char *str);
 void retirar_enter(char *str);
 void formatar_maiuscula(char *str);
 char *mostrar_status(viatura_t viatura);
+void mostrar_mensagem(char *mensagem);
 
 
 
