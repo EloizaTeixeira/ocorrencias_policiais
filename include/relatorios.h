@@ -20,5 +20,8 @@ void listar_ocorrencias_atendidas(no_ocorrencia_t *lista);
 void listar_ocorrencias_pendentes(no_ocorrencia_t *lista);
 void listar_ocorrencias_por_tipo(no_ocorrencia_t *lista, char *tipo);
 
+void listar_atendidas_por_tipo(no_ocorrencia_t *lista, char *tipo);
+void listar_atendidas_por_viatura(no_ocorrencia_t *lista, int codigo_viatura);
+
 
 #endif

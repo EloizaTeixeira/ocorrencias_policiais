@@ -21,3 +21,13 @@ no_ocorrencia_t *localizar_ocorrencia_por_codigo(no_ocorrencia_t *lista, int cod
 
     return NULL;
 }
+
+no_viatura_t *localizar_viatura_ativa(no_viatura_t *lista)
+{
+    while (lista) {
+        if (lista->viatura.situacao == true) return lista;
+        lista = lista->prox;
+    }
+
+    return NULL;
+}

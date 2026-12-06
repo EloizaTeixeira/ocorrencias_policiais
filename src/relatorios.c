@@ -90,3 +90,21 @@ void listar_ocorrencias_por_tipo(no_ocorrencia_t *lista, char *tipo)
         }
     }
 }
+
+void listar_atendidas_por_tipo(no_ocorrencia_t *lista, char *tipo)
+{
+    for (lista; lista != NULL; lista = lista->prox) {
+        if (lista->ocorrencia.status && !strcmp(tipo, lista->ocorrencia.tipo)) {
+            mostrar_dados_ocorrencia(lista->ocorrencia, stdout);
+        }
+    }
+}
+
+void listar_atendidas_por_viatura(no_ocorrencia_t *lista, int codigo_viatura)
+{
+    for (lista; lista != NULL; lista = lista->prox) {
+        if (lista->ocorrencia.status && lista->ocorrencia.codigo_viatura_vinculada == codigo_viatura) {
+            mostrar_dados_ocorrencia(lista->ocorrencia, stdout);
+        }
+    }
+}

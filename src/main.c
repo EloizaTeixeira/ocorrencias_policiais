@@ -4,14 +4,12 @@
 #include "../include/listas.h"
 #include "../include/relatorios.h"
 #include "../include/arquivos.h"
-#include "../include/conf.h"
 #include "../include/consultas.h"
-
-
+#include "../include/aux.h"
 
 int main()
 {
-
+    // Definindo as listas
     controle_lista_viaturas_t lista_viaturas;
     controle_lista_ocorrencias_t lista_ocorrencias;
 
@@ -220,7 +218,19 @@ int main()
 
                         switch(opc_menu_atendimento) {
 
-                            case 1:
+                            case 1: printf("Código........: ");
+                                    scanf("%i", &codigo);
+                                    getchar();
+                                    ocorrencia = localizar_ocorrencia_por_codigo(lista_ocorrencias.primeiro, codigo);
+                                    viatura = localizar_viatura_ativa(lista_viaturas.primeiro);
+                                    if (ocorrencia && viatura && ocorrencia->ocorrencia.status == false) {
+                                    atender_ocorrencia(ocorrencia, viatura);
+                                    mostrar_mensagem("Ocorrência atendida. Pressione ENTER para continuar");
+                                    }
+                                    else {
+                                    mostrar_mensagem("Não foi possível atender. Pressione ENTER para continuar");
+                                    }
+                                    limpar_tela();
                                 break;
 
                             case 2: do {
@@ -229,10 +239,23 @@ int main()
 
                                         switch(opc_gere_atendimento) {
 
-                                            case 1:
+                                            case 1: printf("Tipo..........: ");
+                                                    fgets(tipo_busca, T_STR, stdin);
+                                                    retirar_enter(tipo_busca);
+                                                    formatar_maiuscula(tipo_busca);
+                                                    limpar_tela();
+                                                    listar_atendidas_por_tipo(lista_ocorrencias.primeiro, tipo_busca);
+                                                    mostrar_mensagem("Pressione ENTER para continuar");
+                                                    limpar_tela();
                                                 break;
 
-                                            case 2:
+                                            case 2: printf("Código........: ");
+                                                    scanf("%i", &codigo);
+                                                    getchar();
+                                                    limpar_tela();
+                                                    listar_atendidas_por_viatura(lista_ocorrencias.primeiro, codigo);
+                                                    mostrar_mensagem("Pressione ENTER para continuar");
+                                                    limpar_tela();
                                                 break;
 
                                             case 3:

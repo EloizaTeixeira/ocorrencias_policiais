@@ -36,3 +36,9 @@ int definindo_codigo_ocorrencia(controle_lista_ocorrencias_t *controle)
 
     return maior +1;
 }
+
+void atender_ocorrencia(no_ocorrencia_t *ocorrencia, no_viatura_t *viatura)
+{
+    ocorrencia->ocorrencia.codigo_viatura_vinculada = viatura->viatura.codigo_viatura;
+    ocorrencia->ocorrencia.status = true;
+}
