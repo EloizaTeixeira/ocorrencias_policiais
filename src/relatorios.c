@@ -108,3 +108,21 @@ void listar_atendidas_por_viatura(no_ocorrencia_t *lista, int codigo_viatura)
         }
     }
 }
+
+void listar_atendidas_por_periodo(no_ocorrencia_t *lista, struct_data_t inicio, struct_data_t fim)
+{
+    int data_inicio = inicio.ano * 10000 + inicio.mes * 100 + inicio.dia;
+    int data_fim    = fim.ano * 10000 + fim.mes * 100 + fim.dia;
+    int data_ocorrencia = 0;
+
+    for (lista; lista != NULL; lista = lista->prox) {
+        data_ocorrencia = lista->ocorrencia.data_ocorrencia.ano * 10000 +
+                          lista->ocorrencia.data_ocorrencia.mes * 100 +
+                          lista->ocorrencia.data_ocorrencia.dia;
+
+        if (lista->ocorrencia.status &&
+            data_ocorrencia >= data_inicio && data_ocorrencia <= data_fim) {
+            mostrar_dados_ocorrencia(lista->ocorrencia, stdout);
+        }
+    }
+}

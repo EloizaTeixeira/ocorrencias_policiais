@@ -22,6 +22,8 @@ void listar_ocorrencias_por_tipo(no_ocorrencia_t *lista, char *tipo);
 
 void listar_atendidas_por_tipo(no_ocorrencia_t *lista, char *tipo);
 void listar_atendidas_por_viatura(no_ocorrencia_t *lista, int codigo_viatura);
+void listar_atendidas_por_periodo(no_ocorrencia_t *lista, struct_data_t inicio, struct_data_t fim);
+
 
 
 #endif

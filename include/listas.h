@@ -23,7 +23,9 @@ int definindo_codigo_viatura(controle_lista_viaturas_t *controle);
 int definindo_codigo_ocorrencia(controle_lista_ocorrencias_t *controle);
 
 // Excluir da lista
-void excluir_no_viatura(controle_lista_viaturas_t *controle, no_viatura_t *no);
+bool excluir_no_viatura(controle_lista_viaturas_t *controle, no_viatura_t *no, no_ocorrencia_t *ocorrencias);
+
+void excluir_no_ocorrencia(controle_lista_ocorrencias_t *controle, no_ocorrencia_t *no);
 
 
 

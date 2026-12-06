@@ -30,6 +30,7 @@ int main()
 
     no_viatura_t *viatura = NULL;
     no_ocorrencia_t *ocorrencia = NULL;
+    struct_data_t data_inicio, data_fim;
 
     int codigo;
 
@@ -45,8 +46,10 @@ int main()
 
                         switch(opc_menu_frotas) {
 
-                            case 1: inserir_no_lista_viaturas(&lista_viaturas, criar_novo_no_viatura(criar_nova_viatura(&lista_viaturas)));
-
+                            case 1: limpar_tela();
+                                    inserir_no_lista_viaturas(&lista_viaturas, criar_novo_no_viatura(criar_nova_viatura(&lista_viaturas)));
+                                    mostrar_mensagem("Pressione ENTER para continuar");
+                                    limpar_tela();
                                     break;
 
                             case 2: do {
@@ -57,7 +60,8 @@ int main()
 
                                             case 1: limpar_tela();
                                                     listar_viaturas(lista_viaturas.primeiro);
-
+                                                    mostrar_mensagem("Pressione ENTER para continuar");
+                                                    limpar_tela();
                                                 break;
 
                                             case 2: limpar_tela();
@@ -69,37 +73,39 @@ int main()
                                                     listar_viaturas_por_modelo(lista_viaturas.primeiro, modelo);
                                                     mostrar_mensagem("Pressione ENTER para continuar");
                                                     limpar_tela();
-
                                                 break;
 
                                             case 3: limpar_tela();
                                                     listar_viaturas_ativas(lista_viaturas.primeiro);
                                                     mostrar_mensagem("Pressione ENTER para continuar");
                                                     limpar_tela();
-
                                                 break;
 
-                                            case 4: printf("Código........: ");
+                                            case 4: limpar_tela();
+                                                    printf("Código........: ");
                                                     scanf("%i", &codigo);
                                                     getchar();
-                                                    viatura = localizar_viatura_por_codigo(lista_viaturas.primeiro, codigo);
-                                                    if (viatura) {
-                                                        excluir_no_viatura(&lista_viaturas, viatura);
-                                                        mostrar_mensagem("Pressione ENTER para continuar");
+                                                    viatura = localizar_viatura_por_codigo_recursiva(lista_viaturas.primeiro, codigo);
+                                                    if (!viatura) {
+                                                        mostrar_mensagem("Viatura não encontrada. Pressione ENTER para continuar");
                                                     }
-
+                                                    else if (excluir_no_viatura(&lista_viaturas, viatura, lista_ocorrencias.primeiro)) {
+                                                        mostrar_mensagem("Viatura excluída. Pressione ENTER para continuar");
+                                                    }
+                                                    else {
+                                                        mostrar_mensagem("Viatura com ocorrências pendentes. Pressione ENTER para continuar");
+                                                    }
                                                     limpar_tela();
-
                                                 break;
 
-                                            case 5: printf("Código........: ");
+                                            case 5: limpar_tela();
+                                                    printf("Código........: ");
                                                     scanf("%i", &codigo);
                                                     getchar();
                                                     viatura = localizar_viatura_por_codigo(lista_viaturas.primeiro, codigo);
                                                     limpar_tela();
                                                     mostrar_dados_viatura(viatura->viatura, stdout);
                                                     mostrar_mensagem("Pressione ENTER para continuar");
-
                                                 break;
                                         }
 
@@ -113,12 +119,15 @@ int main()
                                         switch(opc_menu_exportacao) {
 
                                             case 1: exportar_dados_viaturas_txt(lista_viaturas.primeiro);
+                                                    mostrar_mensagem("Exportação concluída. Pressione ENTER para continuar");
                                                 break;
 
                                             case 2: exportar_dados_viaturas_csv(lista_viaturas.primeiro);
+                                                    mostrar_mensagem("Exportação concluída. Pressione ENTER para continuar");
                                                 break;
 
                                             case 3: exportar_dados_viaturas_html(lista_viaturas.primeiro);
+                                                    mostrar_mensagem("Exportação concluída. Pressione ENTER para continuar");
                                                 break;
                                         }
 
@@ -135,8 +144,10 @@ int main()
 
                         switch(opc_menu_ocorrencias) {
 
-                            case 1: inserir_no_lista_ocorrencias(&lista_ocorrencias, criar_novo_no_ocorrencia(criar_nova_ocorrencia(&lista_ocorrencias)));
-
+                            case 1: limpar_tela();
+                                    inserir_no_lista_ocorrencias(&lista_ocorrencias, criar_novo_no_ocorrencia(criar_nova_ocorrencia(&lista_ocorrencias)));
+                                    mostrar_mensagem("Pressione ENTER para continuar");
+                                    limpar_tela();
                                 break;
 
                             case 2: do {
@@ -149,7 +160,6 @@ int main()
                                                     listar_ocorrencias(lista_ocorrencias.primeiro);
                                                     mostrar_mensagem("Pressione ENTER para continuar");
                                                     limpar_tela();
-
                                                 break;
 
                                             case 2: limpar_tela();
@@ -175,14 +185,14 @@ int main()
                                                     limpar_tela();
                                                 break;
 
-                                            case 5: printf("Código........: ");
+                                            case 5: limpar_tela();
+                                                    printf("Código........: ");
                                                     scanf("%i", &codigo);
                                                     getchar();
-                                                    ocorrencia = localizar_ocorrencia_por_codigo(lista_ocorrencias.primeiro, codigo);
+                                                    ocorrencia = localizar_ocorrencia_por_codigo_recursiva(lista_ocorrencias.primeiro, codigo);
                                                     limpar_tela();
                                                     mostrar_dados_viatura(viatura->viatura, stdout);
                                                     mostrar_mensagem("Pressione ENTER para continuar");
-
                                                 break;
                                         }
 
@@ -196,12 +206,15 @@ int main()
                                         switch(opc_menu_exportacao) {
 
                                             case 1: exportar_dados_ocorrencias_txt(lista_ocorrencias.primeiro);
+                                                    mostrar_mensagem("Exportação concluída. Pressione ENTER para continuar");
                                                 break;
 
                                             case 2: exportar_dados_ocorrencias_csv(lista_ocorrencias.primeiro);
+                                                    mostrar_mensagem("Exportação concluída. Pressione ENTER para continuar");
                                                 break;
 
                                             case 3: exportar_dados_ocorrencias_html(lista_ocorrencias.primeiro);
+                                                    mostrar_mensagem("Exportação concluída. Pressione ENTER para continuar");
                                                 break;
                                         }
 
@@ -256,12 +269,33 @@ int main()
                                                     listar_atendidas_por_viatura(lista_ocorrencias.primeiro, codigo);
                                                     mostrar_mensagem("Pressione ENTER para continuar");
                                                     limpar_tela();
+
                                                 break;
 
-                                            case 3:
+                                            case 3: limpar_tela();
+                                                    printf("Início........: \n");
+                                                    data_inicio = criar_nova_data();
+                                                    printf("Fim...........: \n");
+                                                    data_fim = criar_nova_data();
+                                                    limpar_tela();
+                                                    listar_atendidas_por_periodo(lista_ocorrencias.primeiro, data_inicio, data_fim);
+                                                    mostrar_mensagem("Pressione ENTER para continuar");
+                                                    limpar_tela();
                                                 break;
 
-                                            case 4:
+                                            case 4: limpar_tela();
+                                                    printf("Código........: ");
+                                                    scanf("%i", &codigo);
+                                                    getchar();
+                                                    ocorrencia = localizar_ocorrencia_por_codigo(lista_ocorrencias.primeiro, codigo);
+                                                    if (ocorrencia) {
+                                                        excluir_no_ocorrencia(&lista_ocorrencias, ocorrencia);
+                                                        mostrar_mensagem("Ocorrência excluída. Pressione ENTER para continuar");
+                                                    }
+                                                    else {
+                                                        mostrar_mensagem("Ocorrência não encontrada. Pressione ENTER para continuar");
+                                                    }
+                                                    limpar_tela();
                                                 break;
 
                                             case 5:
