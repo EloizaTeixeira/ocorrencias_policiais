@@ -13,4 +13,8 @@ void exportar_dados_viaturas_csv(no_viatura_t *lista);
 void exportar_dados_viaturas_txt(no_viatura_t *lista);
 void exportar_dados_viaturas_html(no_viatura_t *lista);
 
+void exportar_dados_ocorrencias_csv(no_ocorrencia_t *lista);
+void exportar_dados_ocorrencias_txt(no_ocorrencia_t *lista);
+void exportar_dados_ocorrencias_html(no_ocorrencia_t *lista);
+
 #endif

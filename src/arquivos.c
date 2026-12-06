@@ -182,6 +182,99 @@ void exportar_dados_viaturas_html(no_viatura_t *lista)
     fclose(fp);
 }
 
+void exportar_dados_ocorrencias_csv(no_ocorrencia_t *lista)
+{
+    FILE *fp = NULL;
+
+    fp = fopen(OCORRENCIAS_CSV, "w");
+
+    if (!fp) return;
+
+    fprintf(fp, "Código; Nome; Tipo; Data; Status; Viatura\n");
+
+    while (lista) {
+        fprintf(fp, "%i\n", lista->ocorrencia.codigo_ocorrencia);
+        fprintf(fp, "%s\n", lista->ocorrencia.nome);
+        fprintf(fp, "%s\n", lista->ocorrencia.tipo);
+        fprintf(fp, "%02i/%02i/%i\n", lista->ocorrencia.data_ocorrencia.dia,
+                                                lista->ocorrencia.data_ocorrencia.mes,
+                                                lista->ocorrencia.data_ocorrencia.ano);
+        fprintf(fp, "%s\n", mostrar_status_ocorrencia(lista->ocorrencia));
+        fprintf(fp, "%i\n\n", lista->ocorrencia.codigo_viatura_vinculada);
+
+        lista = lista->prox;
+    }
+
+    fclose(fp);
+}
+
+void exportar_dados_ocorrencias_txt(no_ocorrencia_t *lista)
+{
+    FILE *fp = NULL;
+
+    fp = fopen(OCORRENCIAS_TXT, "w");
+
+    if (!fp) return;
+
+    while (lista) {
+        mostrar_dados_ocorrencia(lista->ocorrencia, fp);
+        lista = lista->prox;
+    }
+
+    fclose(fp);
+}
+
+void exportar_dados_ocorrencias_html(no_ocorrencia_t *lista)
+{
+    FILE *fp = NULL;
+
+    fp = fopen(OCORRENCIAS_HTML, "w");
+
+    if (!fp) return;
+
+    fprintf(fp, "<html>\n");
+    fprintf(fp, "<head><meta charset=\"UTF-8\"></head>\n");
+    fprintf(fp, "<body>\n");
+    fprintf(fp, "<table border=\"1\">\n");
+
+    fprintf(fp, "<thead>\n");
+    fprintf(fp, "<tr>");
+    fprintf(fp, "<th>Código</th>");
+    fprintf(fp, "<th>Nome</th>");
+    fprintf(fp, "<th>Tipo</th>");
+    fprintf(fp, "<th>Data</th>");
+    fprintf(fp, "<th>Status</th>");
+    fprintf(fp, "<th>Viatura</th>");
+    fprintf(fp, "</tr>\n");
+    fprintf(fp, "</thead>\n");
+
+    fprintf(fp, "<tbody>\n");
+
+    while (lista) {
+
+        fprintf(fp, "<tr>");
+
+        fprintf(fp, "<td>%i</td>", lista->ocorrencia.codigo_ocorrencia);
+        fprintf(fp, "<td>%s</td>", lista->ocorrencia.nome);
+        fprintf(fp, "<td>%s</td>", lista->ocorrencia.tipo);
+        fprintf(fp, "<td>%02i/%02i/%i</td>", lista->ocorrencia.data_ocorrencia.dia,
+                                             lista->ocorrencia.data_ocorrencia.mes,
+                                             lista->ocorrencia.data_ocorrencia.ano);
+        fprintf(fp, "<td>%s</td>", mostrar_status_ocorrencia(lista->ocorrencia));
+        fprintf(fp, "<td>%i</td>", lista->ocorrencia.codigo_viatura_vinculada);
+
+        fprintf(fp, "</tr>\n");
+
+        lista = lista->prox;
+    }
+
+    fprintf(fp, "</tbody>\n");
+    fprintf(fp, "</table>\n");
+    fprintf(fp, "</body>\n");
+    fprintf(fp, "</html>\n");
+
+    fclose(fp);
+}
 
 
 

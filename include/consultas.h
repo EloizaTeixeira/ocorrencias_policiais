@@ -5,6 +5,7 @@
 
 
 no_viatura_t *localizar_viatura_por_codigo(no_viatura_t *lista, int codigo);
+no_ocorrencia_t *localizar_ocorrencia_por_codigo(no_ocorrencia_t *lista, int codigo);
 
 
 

@@ -16,4 +16,9 @@ no_viatura_t *localizar_viatura_por_codigo(no_viatura_t *lista, int codigo);
 
 void listar_ocorrencias(no_ocorrencia_t *lista);
 
+void listar_ocorrencias_atendidas(no_ocorrencia_t *lista);
+void listar_ocorrencias_pendentes(no_ocorrencia_t *lista);
+void listar_ocorrencias_por_tipo(no_ocorrencia_t *lista, char *tipo);
+
+
 #endif

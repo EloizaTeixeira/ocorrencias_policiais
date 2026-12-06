@@ -64,3 +64,29 @@ void listar_viaturas_ativas(no_viatura_t *lista)
     }
 }
 
+void listar_ocorrencias_atendidas(no_ocorrencia_t *lista)
+{
+    for (lista; lista != NULL; lista = lista->prox) {
+        if (lista->ocorrencia.status) {
+            mostrar_dados_ocorrencia(lista->ocorrencia, stdout);
+        }
+    }
+}
+
+void listar_ocorrencias_pendentes(no_ocorrencia_t *lista)
+{
+    for (lista; lista != NULL; lista = lista->prox) {
+        if (!lista->ocorrencia.status) {
+            mostrar_dados_ocorrencia(lista->ocorrencia, stdout);
+        }
+    }
+}
+
+void listar_ocorrencias_por_tipo(no_ocorrencia_t *lista, char *tipo)
+{
+    for (lista; lista != NULL; lista = lista->prox) {
+        if (!strcmp(tipo, lista->ocorrencia.tipo)) {
+            mostrar_dados_ocorrencia(lista->ocorrencia, stdout);
+        }
+    }
+}

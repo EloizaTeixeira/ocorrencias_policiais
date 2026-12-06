@@ -28,8 +28,11 @@ int main()
     opc_gere_atendimento, opc_menu_exportacao;
 
     string modelo;
+    string tipo_busca;
 
     no_viatura_t *viatura = NULL;
+    no_ocorrencia_t *ocorrencia = NULL;
+
     int codigo;
 
     do {
@@ -151,19 +154,36 @@ int main()
 
                                                 break;
 
-                                            case 2:
-
+                                            case 2: limpar_tela();
+                                                    listar_ocorrencias_atendidas(lista_ocorrencias.primeiro);
+                                                    mostrar_mensagem("Pressioane ENTER para continuar");
+                                                    limpar_tela();
                                                 break;
 
-                                            case 3:
-
+                                            case 3: limpar_tela();
+                                                    listar_ocorrencias_pendentes(lista_ocorrencias.primeiro);
+                                                    mostrar_mensagem("Pressioane ENTER para continuar");
+                                                    limpar_tela();
                                                 break;
 
-                                            case 4:
-
+                                            case 4: limpar_tela();
+                                                    printf("Tipo..........: ");
+                                                    fgets(tipo_busca, T_STR, stdin);
+                                                    retirar_enter(tipo_busca);
+                                                    formatar_maiuscula(tipo_busca);
+                                                    limpar_tela();
+                                                    listar_ocorrencias_por_tipo(lista_ocorrencias.primeiro, tipo_busca);
+                                                    mostrar_mensagem("Pressioane ENTER para continuar");
+                                                    limpar_tela();
                                                 break;
 
-                                            case 5:
+                                            case 5: printf("Código........: ");
+                                                    scanf("%i", &codigo);
+                                                    getchar();
+                                                    ocorrencia = localizar_ocorrencia_por_codigo(lista_ocorrencias.primeiro, codigo);
+                                                    limpar_tela();
+                                                    mostrar_dados_viatura(viatura->viatura, stdout);
+                                                    mostrar_mensagem("Pressione ENTER para continuar");
 
                                                 break;
                                         }
@@ -177,13 +197,13 @@ int main()
 
                                         switch(opc_menu_exportacao) {
 
-                                            case 1:
+                                            case 1: exportar_dados_ocorrencias_txt(lista_ocorrencias.primeiro);
                                                 break;
 
-                                            case 2:
+                                            case 2: exportar_dados_ocorrencias_csv(lista_ocorrencias.primeiro);
                                                 break;
 
-                                            case 3:
+                                            case 3: exportar_dados_ocorrencias_html(lista_ocorrencias.primeiro);
                                                 break;
                                         }
 
