@@ -1,6 +1,9 @@
 #include "../include/aux_viaturas.h"
+#include "../include/listas.h"
+#include "../include/arquivos.h"
 
 #include <stdlib.h>
+#include <stdio.h>
 
 int definindo_codigo_viatura(controle_lista_viaturas_t *controle)
 {

@@ -1,7 +1,6 @@
 #include "../include/listas.h"
-#include "../include/aux_viaturas.h"
-#include "utils.c"
-
+#include "../include/utils.h"
+#include "../include/conf.h"
 
 #include <stdlib.h>
 #include <stdio.h>
@@ -21,7 +20,7 @@ void inicializar_lista_ocorrencias(controle_lista_ocorrencias_t *ocorrencias)
 }
 
 // Criar dado
-viatura_t criar_nova_viatura(controle_lista_ocorrencias_t *controle)
+viatura_t criar_nova_viatura(controle_lista_viaturas_t *controle)
 {
     viatura_t viatura;
 
@@ -31,32 +30,25 @@ viatura_t criar_nova_viatura(controle_lista_ocorrencias_t *controle)
     printf("Tipo..........: ");
     fgets(viatura.tipo, T_STR, stdin);
     retirar_enter(viatura.tipo);
-    validar_letras(viatura.tipo);
     formatar_maiuscula(viatura.tipo);
 
     printf("Fabricante....: ");
     fgets(viatura.fabricante, T_STR, stdin);
     retirar_enter(viatura.fabricante);
-    validar_letras(viatura.fabricante);
     formatar_maiuscula(viatura.fabricante);
 
     printf("Ano...........: ");
-    scanf("%i", viatura.ano_fabricacao);
-    retirar_enter(viatura.ano_fabricacao);
-    validar_numeros(viatura.ano_fabricacao);
+    scanf("%i", &viatura.ano_fabricacao);
+    getchar();
 
     printf("Preco.........: ");
-    scanf("%f", viatura.preco_aquisicao);
-    retirar_enter(viatura.preco_aquisicao);
-    validar_numeros(viatura.preco_aquisicao);
+    scanf("%f", &viatura.preco_aquisicao);
+    getchar();
 
     viatura.situacao = true;
-    printf("Status........: %s\n\n", viatura.situacao);
-    
-    
+    printf("Status........: %s\n\n", mostrar_status(viatura));
 
-    
-
+    return viatura;
 
 }
 

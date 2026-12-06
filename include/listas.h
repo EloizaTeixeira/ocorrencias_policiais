@@ -7,7 +7,7 @@ void inicializar_lista_viaturas(controle_lista_viaturas_t *viaturas);
 void inicializar_lista_ocorrencias(controle_lista_ocorrencias_t *ocorrencias);
 
 // Criar dado
-viatura_t criar_nova_viatura(controle_lista_ocorrencias_t *controle);
+viatura_t criar_nova_viatura(controle_lista_viaturas_t *controle);
 ocorrencia_t criar_nova_ocorrencia();
 
 // Criar nó

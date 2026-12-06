@@ -1,4 +1,5 @@
 #include "../include/utils.h"
+#include "../include/conf.h"
 #include <stdlib.h>
 #include <stdio.h>
 #include <string.h>
@@ -44,3 +45,12 @@ void formatar_maiuscula(char *str)
         }
     }
 }
+
+char *mostrar_status(viatura_t viatura)
+{
+    if (viatura.situacao == true)
+        return STATUS_ATIVADA;
+    
+    return STATUS_DESATIVADA;
+}
+

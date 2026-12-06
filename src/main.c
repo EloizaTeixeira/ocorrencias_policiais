@@ -2,8 +2,9 @@
 #include "../include/utils.h"
 #include "../include/tipos.h"
 #include "../include/listas.h"
+#include "../include/relatorios.h"
+#include "../include/arquivos.h"
 
-#include "../include/aux_viaturas.h"
 
 
 int main()
@@ -15,6 +16,8 @@ int main()
     // Inicializar listas
     inicializar_lista_viaturas(&lista_viaturas);
     inicializar_lista_ocorrencias(&lista_ocorrencias);
+
+    ler_dados_viaturas(&lista_viaturas);
 
     // Opções
     int opc_menu_principal, opc_menu_frotas, opc_gere_frotas,
@@ -33,9 +36,7 @@ int main()
 
                         switch(opc_menu_frotas) {
 
-                            case 1: 
-
-
+                            case 1: inserir_no_lista_viaturas(&lista_viaturas, criar_novo_no_viatura(criar_nova_viatura(&lista_viaturas)));
 
                                     break;
 
@@ -45,7 +46,8 @@ int main()
 
                                         switch(opc_gere_frotas) {
 
-                                            case 1:
+                                            case 1: limpar_tela();
+                                                    listar_viaturas(lista_viaturas.primeiro);
 
                                                 break;
 
@@ -216,6 +218,9 @@ int main()
                     break;
         }
     } while (opc_menu_principal != 0);
+
+    salvar_dados_viaturas(lista_viaturas.primeiro);
+
 
     return 0;
 }
