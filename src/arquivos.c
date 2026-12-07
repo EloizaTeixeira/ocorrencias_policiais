@@ -5,6 +5,7 @@
 #include "../include/utils.h"
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 
 void salvar_dados_viaturas(no_viatura_t *viatura)
 {
@@ -193,14 +194,14 @@ void exportar_dados_ocorrencias_csv(no_ocorrencia_t *lista)
     fprintf(fp, "Código; Nome; Tipo; Data; Status; Viatura\n");
 
     while (lista) {
-        fprintf(fp, "%i\n", lista->ocorrencia.codigo_ocorrencia);
-        fprintf(fp, "%s\n", lista->ocorrencia.nome);
-        fprintf(fp, "%s\n", lista->ocorrencia.tipo);
-        fprintf(fp, "%02i/%02i/%i\n", lista->ocorrencia.data_ocorrencia.dia,
+        fprintf(fp, "%i;", lista->ocorrencia.codigo_ocorrencia);
+        fprintf(fp, "%s;", lista->ocorrencia.nome);
+        fprintf(fp, "%s;", lista->ocorrencia.tipo);
+        fprintf(fp, "%02i/%02i/%i;", lista->ocorrencia.data_ocorrencia.dia,
                                                 lista->ocorrencia.data_ocorrencia.mes,
                                                 lista->ocorrencia.data_ocorrencia.ano);
-        fprintf(fp, "%s\n", mostrar_status_ocorrencia(lista->ocorrencia));
-        fprintf(fp, "%i\n\n", lista->ocorrencia.codigo_viatura_vinculada);
+        fprintf(fp, "%s;", mostrar_status_ocorrencia(lista->ocorrencia));
+        fprintf(fp, "%i\n", lista->ocorrencia.codigo_viatura_vinculada);
 
         lista = lista->prox;
     }
@@ -272,6 +273,298 @@ void exportar_dados_ocorrencias_html(no_ocorrencia_t *lista)
     fprintf(fp, "</table>\n");
     fprintf(fp, "</body>\n");
     fprintf(fp, "</html>\n");
+
+    fclose(fp);
+}
+
+FILE *abrir_arquivo_csv()
+{
+    FILE *fp = NULL;
+    string nome;
+
+    printf("Nome..........: ");
+    fgets(nome, T_STR, stdin);
+    retirar_enter(nome);
+
+    fp = fopen(nome, "w");
+
+    return fp;
+}
+
+void exportar_viaturas_por_modelo_csv(no_viatura_t *lista, char *modelo)
+{
+    FILE *fp = NULL;
+
+    fp = abrir_arquivo_csv();
+
+    if (!fp) return;
+
+    fprintf(fp, "Código; Tipo; Fabricante; Modelo; Ano; Preço; Status\n");
+
+    while (lista) {
+        if (!strcmp(modelo, lista->viatura.modelo)) {
+            fprintf(fp, "%i;", lista->viatura.codigo_viatura);
+            fprintf(fp, "%s;", lista->viatura.tipo);
+            fprintf(fp, "%s;", lista->viatura.fabricante);
+            fprintf(fp, "%s;", lista->viatura.modelo);
+            fprintf(fp, "%i;", lista->viatura.ano_fabricacao);
+            fprintf(fp, "%.2f;", lista->viatura.preco_aquisicao);
+            fprintf(fp, "%s\n", mostrar_status(lista->viatura));
+        }
+
+        lista = lista->prox;
+    }
+    fclose(fp);
+}
+
+void exportar_viaturas_ativas_csv(no_viatura_t *lista)
+{
+    FILE *fp = NULL;
+
+    fp = abrir_arquivo_csv();
+
+    if (!fp) return;
+
+    fprintf(fp, "Código; Tipo; Fabricante; Modelo; Ano; Preço; Status\n");
+
+    while (lista) {
+        if (lista->viatura.situacao) {
+            fprintf(fp, "%i;", lista->viatura.codigo_viatura);
+            fprintf(fp, "%s;", lista->viatura.tipo);
+            fprintf(fp, "%s;", lista->viatura.fabricante);
+            fprintf(fp, "%s;", lista->viatura.modelo);
+            fprintf(fp, "%i;", lista->viatura.ano_fabricacao);
+            fprintf(fp, "%.2f;", lista->viatura.preco_aquisicao);
+            fprintf(fp, "%s\n", mostrar_status(lista->viatura));
+        }
+
+        lista = lista->prox;
+    }
+
+    fclose(fp);
+
+
+}
+
+void exportar_viatura_por_codigo_csv(no_viatura_t *viatura)
+{
+    FILE *fp = NULL;
+
+    fp = abrir_arquivo_csv();
+
+    if (!fp) return;
+
+    fprintf(fp, "Código; Tipo; Fabricante; Modelo; Ano; Preço; Status\n");
+
+    fprintf(fp, "%i;", viatura->viatura.codigo_viatura);
+    fprintf(fp, "%s;", viatura->viatura.tipo);
+    fprintf(fp, "%s;", viatura->viatura.fabricante);
+    fprintf(fp, "%s;", viatura->viatura.modelo);
+    fprintf(fp, "%i;", viatura->viatura.ano_fabricacao);
+    fprintf(fp, "%.2f;", viatura->viatura.preco_aquisicao);
+    fprintf(fp, "%s\n", mostrar_status(viatura->viatura));
+
+    fclose(fp);
+}
+
+void exportar_ocorrencias_atendidas_csv(no_ocorrencia_t *lista)
+{
+    FILE *fp = NULL;
+
+    fp = abrir_arquivo_csv();
+
+    if (!fp) return;
+
+    fprintf(fp, "Código; Nome; Tipo; Data; Status; Viatura\n");
+
+    while (lista) {
+        if (lista->ocorrencia.status) {
+            fprintf(fp, "%i;", lista->ocorrencia.codigo_ocorrencia);
+            fprintf(fp, "%s;", lista->ocorrencia.nome);
+            fprintf(fp, "%s;", lista->ocorrencia.tipo);
+            fprintf(fp, "%02i/%02i/%i;", lista->ocorrencia.data_ocorrencia.dia,
+                                         lista->ocorrencia.data_ocorrencia.mes,
+                                         lista->ocorrencia.data_ocorrencia.ano);
+            fprintf(fp, "%s;", mostrar_status_ocorrencia(lista->ocorrencia));
+            fprintf(fp, "%i\n", lista->ocorrencia.codigo_viatura_vinculada);
+        }
+
+        lista = lista->prox;
+    }
+
+    fclose(fp);
+}
+
+void exportar_ocorrencias_pendentes_csv(no_ocorrencia_t *lista)
+{
+    FILE *fp = NULL;
+
+    fp = abrir_arquivo_csv();
+
+    if (!fp) return;
+
+    fprintf(fp, "Código; Nome; Tipo; Data; Status; Viatura\n");
+
+    while (lista) {
+        if (!lista->ocorrencia.status) {
+            fprintf(fp, "%i;", lista->ocorrencia.codigo_ocorrencia);
+            fprintf(fp, "%s;", lista->ocorrencia.nome);
+            fprintf(fp, "%s;", lista->ocorrencia.tipo);
+            fprintf(fp, "%02i/%02i/%i;", lista->ocorrencia.data_ocorrencia.dia,
+                                         lista->ocorrencia.data_ocorrencia.mes,
+                                         lista->ocorrencia.data_ocorrencia.ano);
+            fprintf(fp, "%s;", mostrar_status_ocorrencia(lista->ocorrencia));
+            fprintf(fp, "%i\n", lista->ocorrencia.codigo_viatura_vinculada);
+        }
+
+        lista = lista->prox;
+    }
+
+    fclose(fp);
+
+}
+
+void exportar_ocorrencias_por_tipo_csv(no_ocorrencia_t *lista, char *tipo)
+{
+    FILE *fp = NULL;
+
+    fp = abrir_arquivo_csv();
+
+    if (!fp) return;
+
+    fprintf(fp, "Código; Nome; Tipo; Data; Status; Viatura\n");
+
+    while (lista) {
+        if (!strcmp(tipo, lista->ocorrencia.tipo)) {
+            fprintf(fp, "%i;", lista->ocorrencia.codigo_ocorrencia);
+            fprintf(fp, "%s;", lista->ocorrencia.nome);
+            fprintf(fp, "%s;", lista->ocorrencia.tipo);
+            fprintf(fp, "%02i/%02i/%i;", lista->ocorrencia.data_ocorrencia.dia,
+                                         lista->ocorrencia.data_ocorrencia.mes,
+                                         lista->ocorrencia.data_ocorrencia.ano);
+            fprintf(fp, "%s;", mostrar_status_ocorrencia(lista->ocorrencia));
+            fprintf(fp, "%i\n", lista->ocorrencia.codigo_viatura_vinculada);
+        }
+
+        lista = lista->prox;
+    }
+
+    fclose(fp);
+}
+
+void exportar_ocorrencia_por_codigo_csv(no_ocorrencia_t *ocorrencia)
+{
+    FILE *fp = NULL;
+
+    fp = abrir_arquivo_csv();
+
+    if (!fp) return;
+
+    fprintf(fp, "Código; Nome; Tipo; Data; Status; Viatura\n");
+
+    fprintf(fp, "%i;", ocorrencia->ocorrencia.codigo_ocorrencia);
+    fprintf(fp, "%s;", ocorrencia->ocorrencia.nome);
+    fprintf(fp, "%s;", ocorrencia->ocorrencia.tipo);
+    fprintf(fp, "%02i/%02i/%i;", ocorrencia->ocorrencia.data_ocorrencia.dia,
+                                 ocorrencia->ocorrencia.data_ocorrencia.mes,
+                                 ocorrencia->ocorrencia.data_ocorrencia.ano);
+    fprintf(fp, "%s;", mostrar_status_ocorrencia(ocorrencia->ocorrencia));
+    fprintf(fp, "%i\n", ocorrencia->ocorrencia.codigo_viatura_vinculada);
+
+    fclose(fp);
+}
+
+void exportar_atendidas_por_tipo_csv(no_ocorrencia_t *lista, char *tipo)
+{
+    FILE *fp = NULL;
+
+    fp = abrir_arquivo_csv();
+
+    if (!fp) return;
+
+    fprintf(fp, "Código; Nome; Tipo; Data; Status; Viatura\n");
+
+    while (lista) {
+        if (lista->ocorrencia.status && !strcmp(tipo, lista->ocorrencia.tipo)) {
+            fprintf(fp, "%i;", lista->ocorrencia.codigo_ocorrencia);
+            fprintf(fp, "%s;", lista->ocorrencia.nome);
+            fprintf(fp, "%s;", lista->ocorrencia.tipo);
+            fprintf(fp, "%02i/%02i/%i;", lista->ocorrencia.data_ocorrencia.dia,
+                                         lista->ocorrencia.data_ocorrencia.mes,
+                                         lista->ocorrencia.data_ocorrencia.ano);
+            fprintf(fp, "%s;", mostrar_status_ocorrencia(lista->ocorrencia));
+            fprintf(fp, "%i\n", lista->ocorrencia.codigo_viatura_vinculada);
+        }
+
+        lista = lista->prox;
+    }
+
+    fclose(fp);
+
+}
+
+void exportar_atendidas_por_viatura_csv(no_ocorrencia_t *lista, int codigo_viatura)
+{
+    FILE *fp = NULL;
+
+    fp = abrir_arquivo_csv();
+
+    if (!fp) return;
+
+    fprintf(fp, "Código; Nome; Tipo; Data; Status; Viatura\n");
+
+    while (lista) {
+        if (lista->ocorrencia.status &&
+            lista->ocorrencia.codigo_viatura_vinculada == codigo_viatura) {
+            fprintf(fp, "%i;", lista->ocorrencia.codigo_ocorrencia);
+            fprintf(fp, "%s;", lista->ocorrencia.nome);
+            fprintf(fp, "%s;", lista->ocorrencia.tipo);
+            fprintf(fp, "%02i/%02i/%i;", lista->ocorrencia.data_ocorrencia.dia,
+                                         lista->ocorrencia.data_ocorrencia.mes,
+                                         lista->ocorrencia.data_ocorrencia.ano);
+            fprintf(fp, "%s;", mostrar_status_ocorrencia(lista->ocorrencia));
+            fprintf(fp, "%i\n", lista->ocorrencia.codigo_viatura_vinculada);
+        }
+
+        lista = lista->prox;
+    }
+
+    fclose(fp);
+
+}
+
+void exportar_atendidas_por_periodo_csv(no_ocorrencia_t *lista, struct_data_t inicio, struct_data_t fim)
+{
+ FILE *fp = NULL;
+    int data_inicio = inicio.ano * 10000 + inicio.mes * 100 + inicio.dia;
+    int data_fim    = fim.ano * 10000 + fim.mes * 100 + fim.dia;
+    int data_ocorrencia = 0;
+
+    fp = abrir_arquivo_csv();
+
+    if (!fp) return;
+
+    fprintf(fp, "Código; Nome; Tipo; Data; Status; Viatura\n");
+
+    while (lista) {
+        data_ocorrencia = lista->ocorrencia.data_ocorrencia.ano * 10000 +
+                          lista->ocorrencia.data_ocorrencia.mes * 100 +
+                          lista->ocorrencia.data_ocorrencia.dia;
+
+        if (lista->ocorrencia.status &&
+            data_ocorrencia >= data_inicio && data_ocorrencia <= data_fim) {
+            fprintf(fp, "%i;", lista->ocorrencia.codigo_ocorrencia);
+            fprintf(fp, "%s;", lista->ocorrencia.nome);
+            fprintf(fp, "%s;", lista->ocorrencia.tipo);
+            fprintf(fp, "%02i/%02i/%i;", lista->ocorrencia.data_ocorrencia.dia,
+                                         lista->ocorrencia.data_ocorrencia.mes,
+                                         lista->ocorrencia.data_ocorrencia.ano);
+            fprintf(fp, "%s;", mostrar_status_ocorrencia(lista->ocorrencia));
+            fprintf(fp, "%i\n", lista->ocorrencia.codigo_viatura_vinculada);
+        }
+
+        lista = lista->prox;
+    }
 
     fclose(fp);
 }

@@ -9,5 +9,6 @@ int menu_gerenciamento_ocorrencias();
 int menu_atendimento();
 int menu_gerenciamento_atendimento();
 int menu_exportacao_dados();
+int menu_saida();
 
 #endif

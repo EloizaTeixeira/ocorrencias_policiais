@@ -23,7 +23,7 @@ int main()
     // Opções
     int opc_menu_principal, opc_menu_frotas, opc_gere_frotas,
     opc_menu_ocorrencias, opc_gere_ocorrencias, opc_menu_atendimento,
-    opc_gere_atendimento, opc_menu_exportacao;
+    opc_gere_atendimento, opc_menu_exportacao, opc_saida;
 
     string modelo;
     string tipo_busca;
@@ -59,24 +59,42 @@ int main()
                                         switch(opc_gere_frotas) {
 
                                             case 1: limpar_tela();
-                                                    listar_viaturas(lista_viaturas.primeiro);
-                                                    mostrar_mensagem("Pressione ENTER para continuar");
-                                                    limpar_tela();
-                                                break;
+                                                    opc_saida = menu_saida();
+                                            switch (opc_saida) {
+                                                case 1: listar_viaturas(lista_viaturas.primeiro);
+                                                        break;
+                                                case 2: exportar_dados_viaturas_csv(lista_viaturas.primeiro);
+                                                        break;
+                                            }
+                                            mostrar_mensagem("Pressione ENTER para continuar");
+                                            limpar_tela();
+                                        break;
 
                                             case 2: limpar_tela();
                                                     printf("Modelo........: ");
                                                     fgets(modelo, T_STR, stdin);
                                                     retirar_enter(modelo);
                                                     formatar_maiuscula(modelo);
+                                                    opc_saida = menu_saida();
                                                     limpar_tela();
-                                                    listar_viaturas_por_modelo(lista_viaturas.primeiro, modelo);
+                                                    switch (opc_saida) {
+                                                        case 1: listar_viaturas_por_modelo(lista_viaturas.primeiro, modelo);
+                                                                break;
+                                                        case 2: exportar_viaturas_por_modelo_csv(lista_viaturas.primeiro, modelo);
+                                                                break;
+                                                    }
                                                     mostrar_mensagem("Pressione ENTER para continuar");
                                                     limpar_tela();
                                                 break;
 
                                             case 3: limpar_tela();
-                                                    listar_viaturas_ativas(lista_viaturas.primeiro);
+                                                    opc_saida = menu_saida();
+                                                    switch (opc_saida) {
+                                                        case 1: listar_viaturas_ativas(lista_viaturas.primeiro);
+                                                                break;
+                                                        case 2: exportar_viaturas_ativas_csv(lista_viaturas.primeiro);
+                                                                break;
+                                                    }
                                                     mostrar_mensagem("Pressione ENTER para continuar");
                                                     limpar_tela();
                                                 break;
@@ -108,10 +126,17 @@ int main()
                                                         mostrar_mensagem("Viatura não encontrada. Pressione ENTER para continuar");
                                                     }
                                                     else {
-                                                        mostrar_dados_viatura(viatura->viatura, stdout);
-                                                        mostrar_mensagem("Pressione ENTER para continuar");
-                                                    }
-                                                    limpar_tela();
+                                                        opc_saida = menu_saida();
+                                                        limpar_tela();
+                                                        switch (opc_saida) {
+                                                            case 1: mostrar_dados_viatura(viatura->viatura, stdout);
+                                                                    break;
+                                                            case 2: exportar_viatura_por_codigo_csv(viatura);
+                                                                    break;
+                                                        }
+                                                    mostrar_mensagem("Pressione ENTER para continuar");
+                                                }
+                                                  
                                                 break;
                                         }
 
@@ -163,19 +188,40 @@ int main()
                                         switch(opc_gere_ocorrencias) {
 
                                             case 1: limpar_tela();
-                                                    listar_ocorrencias(lista_ocorrencias.primeiro);
+                                                    opc_saida = menu_saida();
+                                                    limpar_tela();
+                                                    switch (opc_saida) {
+                                                        case 1: listar_ocorrencias(lista_ocorrencias.primeiro);
+                                                                break;
+                                                        case 2: exportar_dados_ocorrencias_csv(lista_ocorrencias.primeiro);
+                                                                break;
+                                                    }
                                                     mostrar_mensagem("Pressione ENTER para continuar");
                                                     limpar_tela();
                                                 break;
 
                                             case 2: limpar_tela();
-                                                    listar_ocorrencias_atendidas(lista_ocorrencias.primeiro);
+                                                    opc_saida = menu_saida();
+                                                    limpar_tela();
+                                                    switch (opc_saida) {
+                                                        case 1: listar_ocorrencias_atendidas(lista_ocorrencias.primeiro);
+                                                            break;
+                                                        case 2: exportar_ocorrencias_atendidas_csv(lista_ocorrencias.primeiro);
+                                                            break;
+                                                    }
                                                     mostrar_mensagem("Pressione ENTER para continuar");
                                                     limpar_tela();
                                                 break;
 
                                             case 3: limpar_tela();
-                                                    listar_ocorrencias_pendentes(lista_ocorrencias.primeiro);
+                                                    opc_saida = menu_saida();
+                                                    limpar_tela();
+                                                    switch (opc_saida) {
+                                                        case 1: listar_ocorrencias_pendentes(lista_ocorrencias.primeiro);
+                                                                break;
+                                                        case 2: exportar_ocorrencias_pendentes_csv(lista_ocorrencias.primeiro);
+                                                                break;
+                                                    }
                                                     mostrar_mensagem("Pressione ENTER para continuar");
                                                     limpar_tela();
                                                 break;
@@ -185,10 +231,17 @@ int main()
                                                     fgets(tipo_busca, T_STR, stdin);
                                                     retirar_enter(tipo_busca);
                                                     formatar_maiuscula(tipo_busca);
+                                                    opc_saida = menu_saida();
                                                     limpar_tela();
-                                                    listar_ocorrencias_por_tipo(lista_ocorrencias.primeiro, tipo_busca);
+                                                    switch (opc_saida) {
+                                                        case 1: listar_ocorrencias_por_tipo(lista_ocorrencias.primeiro, tipo_busca);
+                                                                break;
+                                                        case 2: exportar_ocorrencias_por_tipo_csv(lista_ocorrencias.primeiro, tipo_busca);
+                                                                break;
+                                                    }
                                                     mostrar_mensagem("Pressione ENTER para continuar");
                                                     limpar_tela();
+                                                
                                                 break;
 
                                             case 5: limpar_tela();
@@ -201,7 +254,14 @@ int main()
                                                         mostrar_mensagem("Ocorrência não encontrada. Pressione ENTER para continuar");
                                                     }
                                                     else {
-                                                        mostrar_dados_ocorrencia(ocorrencia->ocorrencia, stdout);
+                                                        opc_saida = menu_saida();
+                                                        limpar_tela();
+                                                        switch(opc_saida) {
+                                                            case 1: mostrar_dados_ocorrencia(ocorrencia->ocorrencia, stdout);
+                                                                break;
+                                                            case 2: exportar_ocorrencia_por_codigo_csv(ocorrencia);
+                                                                break;
+                                                        }
                                                         mostrar_mensagem("Pressione ENTER para continuar");
                                                     }
                                                     limpar_tela();
@@ -232,8 +292,8 @@ int main()
 
                                     } while (opc_menu_exportacao != 0);
                                     break;
-                        }
-
+                                }
+                        
                     } while (opc_menu_ocorrencias != 0);
                     break;
 
@@ -268,20 +328,32 @@ int main()
                                                     fgets(tipo_busca, T_STR, stdin);
                                                     retirar_enter(tipo_busca);
                                                     formatar_maiuscula(tipo_busca);
+                                                    opc_saida = menu_saida();
                                                     limpar_tela();
-                                                    listar_atendidas_por_tipo(lista_ocorrencias.primeiro, tipo_busca);
+                                                    switch (opc_saida) {
+                                                        case 1: listar_atendidas_por_tipo(lista_ocorrencias.primeiro, tipo_busca);
+                                                                break;
+                                                        case 2: exportar_atendidas_por_tipo_csv(lista_ocorrencias.primeiro, tipo_busca);
+                                                                break;
+                                                    }
                                                     mostrar_mensagem("Pressione ENTER para continuar");
                                                     limpar_tela();
                                                 break;
 
-                                            case 2: printf("Código........: ");
+                                            case 2: limpar_tela();
+                                                    printf("Código........: ");
                                                     scanf("%i", &codigo);
                                                     getchar();
+                                                    opc_saida = menu_saida();
                                                     limpar_tela();
-                                                    listar_atendidas_por_viatura(lista_ocorrencias.primeiro, codigo);
+                                                    switch (opc_saida) {
+                                                        case 1: listar_atendidas_por_viatura(lista_ocorrencias.primeiro, codigo);
+                                                                break;
+                                                        case 2: exportar_atendidas_por_viatura_csv(lista_ocorrencias.primeiro, codigo);
+                                                                break;
+                                                    }
                                                     mostrar_mensagem("Pressione ENTER para continuar");
                                                     limpar_tela();
-
                                                 break;
 
                                             case 3: limpar_tela();
@@ -289,8 +361,14 @@ int main()
                                                     data_inicio = criar_nova_data();
                                                     printf("Fim...........: \n");
                                                     data_fim = criar_nova_data();
+                                                    opc_saida = menu_saida();
                                                     limpar_tela();
-                                                    listar_atendidas_por_periodo(lista_ocorrencias.primeiro, data_inicio, data_fim);
+                                                    switch (opc_saida) {
+                                                        case 1: listar_atendidas_por_periodo(lista_ocorrencias.primeiro, data_inicio, data_fim);
+                                                                break;
+                                                        case 2: exportar_atendidas_por_periodo_csv(lista_ocorrencias.primeiro, data_inicio, data_fim);
+                                                                break;
+                                                    }
                                                     mostrar_mensagem("Pressione ENTER para continuar");
                                                     limpar_tela();
                                                 break;
@@ -309,34 +387,11 @@ int main()
                                                     }
                                                     limpar_tela();
                                                 break;
-
-                                            case 5:
-                                                break;
                                         }
 
                                     } while (opc_gere_atendimento != 0);
                                     break;
-
-                            case 3: do {
-                                        opc_menu_exportacao = menu_exportacao_dados();
-                                        limpar_tela();
-
-                                        switch(opc_menu_exportacao) {
-
-                                            case 1:
-                                                break;
-
-                                            case 2:
-                                                break;
-
-                                            case 3:
-                                                break;
-
-                                        }
-
-                                    } while (opc_menu_exportacao != 0);
-                                    break;
-                        }
+                                }
 
                     } while (opc_menu_atendimento != 0);
                     break;

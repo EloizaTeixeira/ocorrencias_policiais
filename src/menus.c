@@ -103,7 +103,6 @@ int menu_atendimento()
     printf("--------------------------------\n");
     printf("1.Atendimento\n");
     printf("2.Gerenciamento\n");
-    printf("3.Exportação de dados\n");
     printf("0.Retornar ao menu geral\n");
     printf("::: >>> ");
     scanf("%i", &opcao);
@@ -123,7 +122,6 @@ int menu_gerenciamento_atendimento()
     printf("2.Listar atendimentos por uma viatura\n");
     printf("3.Listar atendimentos por período\n");
     printf("4.Excluir uma ocorrência\n");
-    printf("5.Estatísticas gerais\n");
     printf("0.Retornar ao menu de Atendimento\n");
     printf("::: >>> ");
     scanf("%i", &opcao);
@@ -143,11 +141,24 @@ int menu_exportacao_dados()
     printf("2.Exportar para .csv\n");
     printf("3.Exportar para .html\n");
     printf("0.Retornar ao menu\n");
-    printf("--------------------------------\n");
-    printf("::: ");
+    printf("::: >>> ");
     scanf("%i", &opcao);
     getchar();
 
     return opcao;    
+}
 
+int menu_saida()
+{
+    int opcao;
+
+    printf("Menu >>> SAÍDA DE DADOS\n");
+    printf("--------------------------------\n");
+    printf("1.Mostrar na tela\n");
+    printf("2.Gravar em arquivo .csv\n");
+    printf("::: >>> ");
+    scanf("%i", &opcao);
+    getchar();
+
+    return opcao;    
 }
