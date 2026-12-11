@@ -9,18 +9,15 @@
 
 int main()
 {
-    // Definindo as listas
     controle_lista_viaturas_t lista_viaturas;
     controle_lista_ocorrencias_t lista_ocorrencias;
 
-    // Inicializar listas
     inicializar_lista_viaturas(&lista_viaturas);
     inicializar_lista_ocorrencias(&lista_ocorrencias);
 
     ler_dados_viaturas(&lista_viaturas);
     ler_dados_ocorrencias(&lista_ocorrencias);
 
-    // Opções
     int opc_menu_principal, opc_menu_frotas, opc_gere_frotas,
     opc_menu_ocorrencias, opc_gere_ocorrencias, opc_menu_atendimento,
     opc_gere_atendimento, opc_menu_exportacao, opc_saida;
@@ -400,7 +397,6 @@ int main()
 
     salvar_dados_viaturas(lista_viaturas.primeiro);
     salvar_dados_ocorrencias(lista_ocorrencias.primeiro);
-
 
     return 0;
 }

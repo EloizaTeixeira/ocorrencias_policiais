@@ -7,11 +7,26 @@
 #include <stdlib.h>
 #include <string.h>
 
-void salvar_dados_viaturas(no_viatura_t *viatura)
+FILE *abrir_arquivo_csv()
+{
+    FILE *fp = NULL;
+    string nome;
+
+    printf("Nome..........: ");
+    fgets(nome, T_STR, stdin);
+    retirar_enter(nome);
+    printf("\n\n");
+
+    fp = fopen(nome, "w");
+
+    return fp;
+}
+
+void salvar_dados_viaturas(no_viatura_t *viatura) 
 {
     FILE *fp = NULL;
 
-    fp = fopen(ARQ_VIATURAS, "wb");
+    fp = fopen(ARQ_VIATURAS, "wb"); // write binary!
 
     if (!fp) return;
 
@@ -27,15 +42,14 @@ void ler_dados_viaturas(controle_lista_viaturas_t *controle)
 {
     FILE *fp = NULL;
 
-    fp = fopen(ARQ_VIATURAS, "rb");
+    fp = fopen(ARQ_VIATURAS, "rb"); // read binary!
 
     if (!fp) return;
 
-    viatura_t nova_viatura;
-    no_viatura_t *novo_no_viatura = NULL;
+    viatura_t nova_viatura; // guarda
+    no_viatura_t *novo_no_viatura = NULL; // ponteiro novo no!
 
-    // Percorrer o arquivo binário
-    while (!feof(fp)) {        
+    while (!feof(fp)) { // percorrer
         fread(&nova_viatura, sizeof(viatura_t), 1, fp);
         if (!feof(fp)) {
             novo_no_viatura = criar_novo_no_viatura(nova_viatura);
@@ -74,8 +88,7 @@ void ler_dados_ocorrencias(controle_lista_ocorrencias_t *controle)
     ocorrencia_t nova_ocorrencia;
     no_ocorrencia_t *novo_no_ocorrencia = NULL;
 
-    // Percorrer o arquivo binário
-    while (!feof(fp)) {        
+    while (!feof(fp)) {
         fread(&nova_ocorrencia, sizeof(ocorrencia_t), 1, fp);
         if (!feof(fp)) {
             novo_no_ocorrencia = criar_novo_no_ocorrencia(nova_ocorrencia);
@@ -85,7 +98,6 @@ void ler_dados_ocorrencias(controle_lista_ocorrencias_t *controle)
     }
 
     fclose(fp);
-
 }
 
 void exportar_dados_viaturas_csv(no_viatura_t *lista)
@@ -111,7 +123,6 @@ void exportar_dados_viaturas_csv(no_viatura_t *lista)
     }
 
     fclose(fp);
-
 }
 
 void exportar_dados_viaturas_txt(no_viatura_t *lista)
@@ -128,7 +139,6 @@ void exportar_dados_viaturas_txt(no_viatura_t *lista)
     }
 
     fclose(fp);
-
 }
 
 void exportar_dados_viaturas_html(no_viatura_t *lista)
@@ -188,7 +198,6 @@ void exportar_dados_ocorrencias_csv(no_ocorrencia_t *lista)
     FILE *fp = NULL;
 
     fp = fopen(OCORRENCIAS_CSV, "w");
-
     if (!fp) return;
 
     fprintf(fp, "Código; Nome; Tipo; Data; Status; Viatura\n");
@@ -277,20 +286,6 @@ void exportar_dados_ocorrencias_html(no_ocorrencia_t *lista)
     fclose(fp);
 }
 
-FILE *abrir_arquivo_csv()
-{
-    FILE *fp = NULL;
-    string nome;
-
-    printf("Nome..........: ");
-    fgets(nome, T_STR, stdin);
-    retirar_enter(nome);
-
-    fp = fopen(nome, "w");
-
-    return fp;
-}
-
 void exportar_viaturas_por_modelo_csv(no_viatura_t *lista, char *modelo)
 {
     FILE *fp = NULL;
@@ -342,8 +337,6 @@ void exportar_viaturas_ativas_csv(no_viatura_t *lista)
     }
 
     fclose(fp);
-
-
 }
 
 void exportar_viatura_por_codigo_csv(no_viatura_t *viatura)
@@ -421,7 +414,6 @@ void exportar_ocorrencias_pendentes_csv(no_ocorrencia_t *lista)
     }
 
     fclose(fp);
-
 }
 
 void exportar_ocorrencias_por_tipo_csv(no_ocorrencia_t *lista, char *tipo)
@@ -500,7 +492,6 @@ void exportar_atendidas_por_tipo_csv(no_ocorrencia_t *lista, char *tipo)
     }
 
     fclose(fp);
-
 }
 
 void exportar_atendidas_por_viatura_csv(no_ocorrencia_t *lista, int codigo_viatura)
@@ -530,7 +521,6 @@ void exportar_atendidas_por_viatura_csv(no_ocorrencia_t *lista, int codigo_viatu
     }
 
     fclose(fp);
-
 }
 
 void exportar_atendidas_por_periodo_csv(no_ocorrencia_t *lista, struct_data_t inicio, struct_data_t fim)
@@ -568,9 +558,3 @@ void exportar_atendidas_por_periodo_csv(no_ocorrencia_t *lista, struct_data_t in
 
     fclose(fp);
 }
-
-
-
-
-
-

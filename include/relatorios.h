@@ -7,8 +7,6 @@
 void mostrar_dados_viatura(viatura_t viatura, FILE *fp);
 void mostrar_dados_ocorrencia(ocorrencia_t ocorrencia, FILE *fp);
 
-
-// Relatórios
 void listar_viaturas(no_viatura_t *lista);
 void listar_viaturas_por_modelo(no_viatura_t *lista, char *modelo);
 void listar_viaturas_ativas(no_viatura_t *lista);

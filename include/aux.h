@@ -8,6 +8,4 @@ int definindo_codigo_ocorrencia(controle_lista_ocorrencias_t *controle);
 
 void atender_ocorrencia(no_ocorrencia_t *ocorrencia, no_viatura_t *viatura);
 
-
-
 #endif

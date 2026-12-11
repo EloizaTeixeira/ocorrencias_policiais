@@ -6,7 +6,7 @@ int menu_principal()
     int opcao;
 
     printf("--------------------------------------\n");
-    printf("---- PoliciandoSystem Versão Beta ----\n");
+    printf("---- System Ocorrências Policiais ----\n");
     printf("--------------------------------------\n");
     printf("1 - Frotas\n");
     printf("2 - Ocorrências\n");
@@ -54,7 +54,6 @@ int menu_gerenciamento_frotas()
     getchar(); 
 
     return opcao;
-
 }
 
 int menu_ocorrencias()
@@ -92,7 +91,6 @@ int menu_gerenciamento_ocorrencias()
     getchar(); 
 
     return opcao;
-
 }
 
 int menu_atendimento()
@@ -109,7 +107,6 @@ int menu_atendimento()
     getchar(); 
 
     return opcao;
-
 }
 
 int menu_gerenciamento_atendimento()
@@ -128,7 +125,6 @@ int menu_gerenciamento_atendimento()
     getchar(); 
 
     return opcao;
-
 }
 
 int menu_exportacao_dados()

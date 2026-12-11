@@ -2,7 +2,6 @@ GCC = gcc
 SRC = ./src/
 INCLUDE = ./include/
 
-
 LIMPAR = rm -f
 OBJETOS = ./objs/
 EXECUTAVEL = ocorrencias_policiais

@@ -120,7 +120,6 @@ ocorrencia_t criar_nova_ocorrencia(controle_lista_ocorrencias_t *controle)
     return ocorrencia;
 }
 
-// Criar nó
 no_viatura_t *criar_novo_no_viatura(viatura_t viatura)
 {
     no_viatura_t *novo_no = NULL;
@@ -146,7 +145,6 @@ no_ocorrencia_t *criar_novo_no_ocorrencia(ocorrencia_t ocorrencia)
 
 }
 
-// Inserir no lista
 void inserir_no_lista_viaturas(controle_lista_viaturas_t *controle, no_viatura_t *no_viatura)
 {
     if (!controle->primeiro && !controle->ultimo) {
@@ -198,7 +196,6 @@ bool excluir_no_viatura(controle_lista_viaturas_t *controle, no_viatura_t *no, n
 
     free(no);
     return true;
-
 }
 
 void excluir_no_ocorrencia(controle_lista_ocorrencias_t *controle, no_ocorrencia_t *no)
